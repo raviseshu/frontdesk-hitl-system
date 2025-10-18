@@ -1,0 +1,253 @@
+{
+  "database_schema": {
+    "help_requests": {
+      "description": "Tracks all help requests from AI agent to supervisor",
+      "structure": {
+        "id": {
+          "type": "string",
+          "format": "UUID",
+          "description": "Unique identifier for the help request",
+          "required": true,
+          "example": "demo-req-001"
+        },
+        "caller_id": {
+          "type": "string",
+          "description": "Identifier for the caller (room name, phone number, etc.)",
+          "required": true,
+          "example": "demo-caller-001"
+        },
+        "question": {
+          "type": "string",
+          "description": "The question that the AI couldn't answer",
+          "required": true,
+          "example": "Do you offer hair extensions and what is the pricing?"
+        },
+        "context": {
+          "type": "string",
+          "description": "Additional context about the call or question",
+          "required": false,
+          "example": "Customer seemed interested in long-term styling options"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "resolved", "timeout"],
+          "description": "Current status of the help request",
+          "required": true,
+          "example": "pending"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "ISO 8601",
+          "description": "When the help request was created",
+          "required": true,
+          "example": "2025-10-17T10:00:00Z"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "ISO 8601",
+          "description": "When the help request was last updated",
+          "required": true,
+          "example": "2025-10-17T10:00:00Z"
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "ISO 8601",
+          "description": "When the help request was resolved",
+          "required": false,
+          "nullable": true,
+          "example": "2025-10-17T10:30:00Z"
+        },
+        "supervisor_answer": {
+          "type": "string",
+          "description": "The answer provided by the supervisor",
+          "required": false,
+          "nullable": true,
+          "example": "Yes, we offer various hair extension services starting at $150."
+        },
+        "supervisor_id": {
+          "type": "string",
+          "description": "ID of the supervisor who resolved the request",
+          "required": false,
+          "nullable": true,
+          "example": "supervisor-001"
+        }
+      },
+      "indexes": [
+        {
+          "field": "status",
+          "description": "Index on status for efficient querying of pending/resolved requests"
+        },
+        {
+          "field": "created_at",
+          "description": "Index on creation time for chronological sorting"
+        },
+        {
+          "field": "caller_id",
+          "description": "Index on caller ID for tracking requests by caller"
+        }
+      ]
+    },
+    "knowledge_base": {
+      "description": "Stores learned Q&A pairs for future AI responses",
+      "structure": {
+        "id": {
+          "type": "string",
+          "format": "UUID",
+          "description": "Unique identifier for the knowledge base entry",
+          "required": true,
+          "example": "kb-001"
+        },
+        "question": {
+          "type": "string",
+          "description": "The original question that was asked",
+          "required": true,
+          "example": "Do you accept walk-ins?"
+        },
+        "answer": {
+          "type": "string",
+          "description": "The learned answer for this question",
+          "required": true,
+          "example": "Yes, we accept walk-ins but we recommend making an appointment."
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Keywords extracted from the question for matching",
+          "required": true,
+          "example": ["walk", "walkins", "appointment"]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "ISO 8601",
+          "description": "When this knowledge was learned",
+          "required": true,
+          "example": "2025-10-15T09:00:00Z"
+        },
+        "usage_count": {
+          "type": "integer",
+          "description": "How many times this answer has been used",
+          "required": true,
+          "default": 0,
+          "example": 5
+        },
+        "confidence_score": {
+          "type": "number",
+          "format": "float",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence in this answer (0-1)",
+          "required": true,
+          "default": 1.0,
+          "example": 1.0
+        }
+      },
+      "indexes": [
+        {
+          "field": "created_at",
+          "description": "Index on creation time for chronological display"
+        },
+        {
+          "field": "usage_count",
+          "description": "Index on usage count for popularity sorting"
+        },
+        {
+          "field": "keywords",
+          "description": "Index on keywords array for efficient searching"
+        }
+      ]
+    },
+    "call_logs": {
+      "description": "Audit trail of all calls handled by the system (optional)",
+      "structure": {
+        "id": {
+          "type": "string",
+          "format": "UUID",
+          "description": "Unique identifier for the call log",
+          "required": true,
+          "example": "call-001"
+        },
+        "caller_id": {
+          "type": "string",
+          "description": "Identifier for the caller",
+          "required": true,
+          "example": "demo-caller-001"
+        },
+        "session_id": {
+          "type": "string",
+          "description": "LiveKit session ID or similar",
+          "required": false,
+          "example": "livekit-session-123"
+        },
+        "start_time": {
+          "type": "string",
+          "format": "ISO 8601",
+          "description": "When the call started",
+          "required": true,
+          "example": "2025-10-17T10:00:00Z"
+        },
+        "end_time": {
+          "type": "string",
+          "format": "ISO 8601",
+          "description": "When the call ended",
+          "required": false,
+          "nullable": true,
+          "example": "2025-10-17T10:05:00Z"
+        },
+        "resolution_type": {
+          "type": "string",
+          "enum": ["direct", "escalated", "timeout"],
+          "description": "How the call was resolved",
+          "required": true,
+          "example": "escalated"
+        },
+        "help_request_id": {
+          "type": "string",
+          "description": "Reference to help request if escalated",
+          "required": false,
+          "nullable": true,
+          "example": "demo-req-001"
+        }
+      },
+      "indexes": [
+        {
+          "field": "caller_id",
+          "description": "Index on caller ID for tracking call history"
+        },
+        {
+          "field": "start_time",
+          "description": "Index on start time for chronological sorting"
+        }
+      ]
+    }
+  },
+  "firebase_rules": {
+    "description": "Firebase Realtime Database security rules",
+    "development": {
+      "rules": {
+        ".read": "true",
+        ".write": "true"
+      },
+      "warning": "These rules are for development only. Secure them for production!"
+    },
+    "production": {
+      "rules": {
+        "help_requests": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.token.role == 'supervisor'",
+          "$request_id": {
+            ".validate": "newData.hasChildren(['id', 'caller_id', 'question', 'status', 'created_at'])"
+          }
+        },
+        "knowledge_base": {
+          ".read": "true",
+          ".write": "auth != null && auth.token.role == 'supervisor'",
+          "$kb_id": {
+            ".validate": "newData.hasChildren(['id', 'question', 'answer', 'keywords'])"
+          }
+        }
+      }
+    }
+  }
+}

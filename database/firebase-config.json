@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "frontdesk-hitl-system",
+  "private_key_id": "01d2579db4cb9f6331b2c3d719665a5f02e4183a",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC8C0Oj1NweZcLj\nCxOFbtjVatpoSNpp807kUlF0wbMAhEkzxoS0S+mojFLCRcxj4l/fnRe648ibU/Z0\ne3fjMRU1STThQTzxRk4SiA6Cxf+7vm14O8KTXBysD51y5oKlCWlBLu1rmUzjLsPN\nWV7iANbMCRyUYqycc4mx5pz+3IUI13VpSiX2NhtnYntkD9mSzJpdFpwSBG7KfayQ\n6WSvinOzIpVK0BMxxqqO4crFpT1cnfWTH3waQthtThU1JYKYNR/3deZD5mK8NV+G\nG/BMtgC/7b8jvz2a96g4OYHyy+NqB0p6ayrDdZvodmoXtX/Nc4JiGNhhpmY9v0BL\nPMjHDAXhAgMBAAECggEAK8Uoc65UpUu1CyG1I8o7NSQX3g3VLzPIAYvqs3Vx29Uu\n79sN4STJaObuzZMvIfHbtKJtl141f/hRhegGbi7q25okcak8jQG7IwOh8w0w+2u2\nMfYhEqlucBt7X/cpYk54Pki00Waf18K3J2md1RfyZ5BYY267dHhNTQhbs1QzsCyG\nnkSLuLKPUKtmo0zh56bVaa414tpPXR2S/Dt0ndrmn/4I9eS0IinCq8V4A2k9kXAI\nbKi7v1wnBsGFEt9hsvwhrP+2JZWUi7HrDMIsRDbarJhnwdlI8+m3PlePUkZZQvyf\nXjt/GUEx6rOQbGqcxRgd8KekMct2+Mgzo+ZuyxO7ZQKBgQDcvNxXxZiF54Kxc4jW\nNx280hwfXeCSeN2c/tauaywNKm1UdnP7hzR47VJscsil1JdP66kh0cEZ74MWOLmY\njCGZG5X3WSeHB1pvsreflK+eGHGgeebBSZFSe6IY+zlML/aaAsmdYK3rUev2telI\nHeqHU4Ggt+MH2RwsHkuslpe1pQKBgQDaFWIDJhN+8xKLQslbICm0wCli9JHpPfIS\nMz7A9/Lwg7zrRyByHyWKJCcNltGmj38NuO3rWtrj4vs7y9GDbfiBcL8pErLoUlfi\nfnOzEMGE/psBNARH2u1C0Y8pzb7kyTgIO86FhgzXBiOgnPTn3UzxmJFwTWPZ+Bch\nJWSfl/vyjQKBgATiQNXIT2mXB7M5ZSuoKIZG98xR3WggOHcCxGkzgdQAvk6CGGrW\nQPjz90DjAUF6BKcGBcXzyBv0yqexNZoEb7HdhGHmnRNFvGCAScPEHGaZD9qHF+3q\n3MZAagO3ezsOTJx3t1I+E1sDgv8AY1rvHoND+7g8mU9RJGhteyskYdLpAoGBALt6\nrmuujAwSwtpda+Se3bu5htq/DcDJtBTZYRVbEsqZNgu9dbMl+4uqULhp84mQytTt\nKfuue4Z1Vy2spkyqeXwthOi2Xn9CarMXqjdCLFs81dxO728mUdmjdcOmUHk2Uqkh\nYQWAnAEuEeq9g/zgTolTc5Rrs29qy9d+4eYhLkLxAoGBAIEZLxwQT+0Db+OBrojl\nrVBeakwdFLd/4mK8sUe+MwdI+LpZYevxca6xK1gD7dKJeyF4SaaPSUUUNVvp95hk\nKtrMKvQzb1/u2MCxL1irXIMyN0BwzvUug0/gU+rZqfeK/E+aDavMHDCctdDEZov3\nMQDXTYdEPQkvLohr00BVhmAc\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@frontdesk-hitl-system.iam.gserviceaccount.com",
+  "client_id": "109655667919987316578",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40frontdesk-hitl-system.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
